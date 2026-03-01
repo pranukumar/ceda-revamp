@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import PlaceholderPage from "@/components/ui/PlaceholderPage";
-import { SITE } from "@/content/site";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Case Studies",
-  description: `${SITE.title} — Outcomes and delivery proofs`,
-};
+  description: "Case studies and delivery outcomes from standards-aligned analytics initiatives.",
+  path: "/case-studies",
+});
 
 export default function Page() {
   return <PlaceholderPage title="Case Studies & Impact" />;

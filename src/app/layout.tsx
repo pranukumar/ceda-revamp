@@ -4,18 +4,19 @@ import TopGovBar from "@/components/layout/TopGovBar";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { SITE } from "@/content/site";
+import { SITE_URL } from "@/lib/site-url";
 
 export const metadata: Metadata = {
   title: {
     default: SITE.title,
     template: `%s | ${SITE.title}`,
   },
-  description: `${SITE.title} — ${SITE.tagline}`,
-  metadataBase: new URL("https://ceda.gov.in"), // later change to your deployed domain
+  description: `${SITE.title} - ${SITE.tagline}`,
+  metadataBase: new URL(SITE_URL),
   openGraph: {
     type: "website",
     title: SITE.title,
-    description: `${SITE.title} — ${SITE.tagline}`,
+    description: `${SITE.title} - ${SITE.tagline}`,
   },
   robots: {
     index: true,
@@ -29,7 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen bg-white text-slate-900 antialiased">
         <TopGovBar />
         <Header />
-        <main id="main">{children}</main>
+        <div id="main">{children}</div>
         <Footer />
       </body>
     </html>

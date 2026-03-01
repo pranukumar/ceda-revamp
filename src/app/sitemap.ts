@@ -1,11 +1,14 @@
+import type { MetadataRoute } from "next";
 import { NAV } from "@/content/site";
+import { absoluteUrl } from "@/lib/site-url";
 
-export default function sitemap() {
-  // NOTE: Deploy ke baad apna actual domain set kar dena
-  const base = "https://ceda.gov.in";
+const EXTRA_ROUTES = ["/privacy", "/terms", "/accessibility", "/sitemap-page"];
 
-  return NAV.map((n) => ({
-    url: `${base}${n.href}`,
+export default function sitemap(): MetadataRoute.Sitemap {
+  const allRoutes = [...new Set([...NAV.map((n) => n.href), ...EXTRA_ROUTES])];
+
+  return allRoutes.map((href) => ({
+    url: absoluteUrl(href),
     lastModified: new Date(),
   }));
 }

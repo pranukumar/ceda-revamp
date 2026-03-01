@@ -1,206 +1,242 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { SITE } from "@/content/site";
 import Section from "@/components/ui/Section";
 import Card from "@/components/ui/Card";
-import Stat from "@/components/ui/Stat";
+import { SITE } from "@/content/site";
+import { buildPageMetadata } from "@/lib/metadata";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Home",
+  description: "CEDA under NICSI supports analytics adoption for government through structured offerings, lifecycle approach, and service models.",
+  path: "/",
+});
+
+const CORE_STRENGTHS = [
+  "Extensive domain knowledge",
+  "Deep understanding of government processes and functioning",
+  "Managed service delivery capability",
+  "Quick response to Government requirements",
+  "Wide and deep reach within government",
+  "Strong infrastructure setup and operations experience",
+];
+
+const FOCUS_AREAS = [
+  "Define analytic needs",
+  "Identify required datasets",
+  "Enable data access planning",
+  "Build analytics solutions",
+  "Support secure data sharing",
+  "Integrate departmental data silos",
+];
+
+const APPROACH_STAGES = [
+  "Determine Business Objectives",
+  "Data Understanding",
+  "Data Preparation",
+  "Modelling",
+  "Evaluation",
+  "Deployment",
+];
+
+const SERVICE_MODEL_HIGHLIGHTS = [
+  "Analytics Solution",
+  "Deployment (Department SDC / NICSI Cloud)",
+  "Standard Support",
+  "Premium Support",
+];
+
+function HomeIcon({ kind }: { kind: "strength" | "focus" | "approach" | "service" | "ecosystem" | "about" }) {
+  if (kind === "strength") {
+    return (
+      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M5 12l4 4 10-10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+  if (kind === "focus") {
+    return (
+      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="2" />
+        <circle cx="12" cy="12" r="2.5" fill="currentColor" />
+      </svg>
+    );
+  }
+  if (kind === "approach") {
+    return (
+      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M5 19V5h14" stroke="currentColor" strokeWidth="2" />
+        <circle cx="8" cy="15" r="2" stroke="currentColor" strokeWidth="2" />
+        <circle cx="16" cy="9" r="2" stroke="currentColor" strokeWidth="2" />
+      </svg>
+    );
+  }
+  if (kind === "service") {
+    return (
+      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="4" y="5" width="16" height="4" rx="1.5" stroke="currentColor" strokeWidth="2" />
+        <rect x="4" y="11" width="10" height="4" rx="1.5" stroke="currentColor" strokeWidth="2" />
+        <rect x="4" y="17" width="13" height="3" rx="1.5" stroke="currentColor" strokeWidth="2" />
+      </svg>
+    );
+  }
+  if (kind === "ecosystem") {
+    return (
+      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2" />
+        <circle cx="5" cy="12" r="2" stroke="currentColor" strokeWidth="2" />
+        <circle cx="19" cy="12" r="2" stroke="currentColor" strokeWidth="2" />
+        <path d="M7 12h3M14 12h3" stroke="currentColor" strokeWidth="2" />
+      </svg>
+    );
+  }
+  return (
+    <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="8" r="3" stroke="currentColor" strokeWidth="2" />
+      <path d="M5 20c1.2-3.3 4-5 7-5s5.8 1.7 7 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
 
 export default function Home() {
   return (
     <main className="min-h-screen">
-      {/* HERO */}
-      <section className="surface-dark">
-        <div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 md:grid-cols-12 md:py-20">
+      <section className="relative overflow-hidden bg-slate-950 text-white">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(900px_320px_at_90%_0%,rgba(37,99,235,0.3),transparent_55%),radial-gradient(700px_280px_at_0%_100%,rgba(20,184,166,0.22),transparent_55%)]" />
+        <div className="pointer-events-none absolute inset-0 mesh-panel opacity-10" />
+
+        <div className="relative mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-12 md:py-20">
           <div className="md:col-span-7">
-            <p className="text-xs font-semibold tracking-widest text-slate-200">{SITE.coeLabel}</p>
-
-            <h1 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">{SITE.title}</h1>
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold tracking-wider text-slate-100">
+              <span className="h-2 w-2 rounded-full bg-cyan-300" />
+              {SITE.coeLabel}
+            </div>
+            <h1 className="mt-5 text-4xl font-bold tracking-tight md:text-6xl">{SITE.title}</h1>
             <p className="mt-4 text-xl text-slate-200 md:text-2xl">{SITE.tagline}</p>
-
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-200">
-              National standards, reference architectures, and execution support to enable data-driven governance
-              across ministries and departments.
+            <p className="mt-6 max-w-3xl text-base leading-relaxed text-slate-200">
+              CEDA has been established under NICSI as a joint initiative of NIC and NICSI to support adoption of data
+              analytics and machine learning in government use cases.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                href="/contact"
-                className="rounded-md bg-white px-5 py-3 text-sm font-semibold text-slate-950 hover:bg-slate-100"
+                href="/about"
+                className="inline-flex items-center gap-2 rounded-md bg-white px-5 py-3 text-sm font-semibold text-slate-950 hover:bg-slate-100"
               >
-                Request Analytics Support
+                About CEDA
               </Link>
-
               <Link
-                href="/standards"
-                className="rounded-md border border-slate-700 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-900"
+                href="/contact"
+                className="inline-flex items-center gap-2 rounded-md border border-slate-500 bg-white/5 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10"
               >
-                Download Frameworks
+                Contact
               </Link>
-            </div>
-
-            <div className="mt-10 grid grid-cols-2 gap-3 text-xs text-slate-200 md:max-w-xl">
-              <div className="rounded-lg border border-slate-800 bg-slate-900 px-4 py-3">
-                NICSI branded CoE • MeitY ecosystem
-              </div>
-              <div className="rounded-lg border border-slate-800 bg-slate-900 px-4 py-3">
-                Standards • Architecture • Execution
-              </div>
             </div>
           </div>
 
-          {/* Visual Block */}
           <div className="md:col-span-5">
-            <div className="h-full rounded-2xl border border-slate-800 bg-gradient-to-b from-slate-900 to-slate-950 p-6">
-              <div className="text-sm font-semibold text-slate-100">National Enterprise Data Stack</div>
-              <div className="mt-4 space-y-3 text-sm text-slate-200">
+            <div className="mesh-panel rounded-2xl border border-white/20 bg-white/10 p-6 backdrop-blur-md">
+              <div className="text-sm font-semibold text-white">Verified Core Areas</div>
+              <div className="mt-4 space-y-3">
                 {[
-                  "Data Ingestion & Integration",
-                  "Lakehouse / Storage Layer",
-                  "Processing & Analytics",
-                  "BI / Dashboards",
-                  "AI-ready Enablement",
-                  "Governance & Security Controls",
-                ].map((x) => (
-                  <div key={x} className="rounded-xl border border-slate-800 bg-slate-900 px-4 py-3">
-                    {x}
+                  "Why CEDA and institutional strengths",
+                  "Official service offerings",
+                  "CRISP-DM based project lifecycle",
+                  "Data ecosystem dimensions and value escalator",
+                  "Service models for departments",
+                ].map((label) => (
+                  <div key={label} className="rounded-xl border border-white/20 bg-slate-950/50 px-4 py-3 text-sm text-slate-100">
+                    {label}
                   </div>
                 ))}
               </div>
-
-              <Link href="/architecture" className="mt-6 inline-block text-sm font-semibold text-white hover:underline">
-                View Architecture Blueprint →
-              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* MANDATE */}
       <Section
-        title="Our National Mandate"
-        subtitle="CEDA operates as a standards authority, architecture authority, and execution partner under NICSI."
+        title="Verified Public Sections"
+        subtitle="These pages are refreshed using official source material and structured for faster understanding."
       >
         <div className="grid gap-4 md:grid-cols-3">
-          <Card
-            title="Standards Authority"
-            desc="Define and publish national frameworks for data governance, interoperability, and analytics maturity."
-          />
-          <Card
-            title="Architecture Authority"
-            desc="Publish reference architectures for enterprise data platforms, analytics pipelines, and secure data sharing."
-          />
-          <Card
-            title="Execution & Capacity Building"
-            desc="Deliver analytics initiatives and build capability through trainings, playbooks, and structured engagement."
-          />
+          <Card title="About Us" desc="Institutional context and need for a dedicated analytics centre." href="/about" icon={<HomeIcon kind="about" />} />
+          <Card title="Why CEDA" desc="Official rationale and strategic strengths of NIC/NICSI for CEDA." href="/why-ceda" icon={<HomeIcon kind="strength" />} />
+          <Card title="Our Offerings" desc="Department support actions and offering categories." href="/offerings" icon={<HomeIcon kind="focus" />} />
+          <Card title="Our Approach" desc="Lifecycle methodology across six analytics stages." href="/approach" icon={<HomeIcon kind="approach" />} />
+          <Card title="Data Analytics EcoSystem" desc="Traditional vs big data and analytics value escalator." href="/ecosystem" icon={<HomeIcon kind="ecosystem" />} />
+          <Card title="Service Models" desc="Solution, deployment, standard support and premium support." href="/service-models" icon={<HomeIcon kind="service" />} />
         </div>
       </Section>
 
-      {/* STANDARDS */}
-      <Section
-        variant="muted"
-        title="National Standards & Frameworks"
-        subtitle="Versioned frameworks designed for reuse and compliance across departments."
-      >
-        <div className="grid gap-4 md:grid-cols-2">
-          <Card
-            title="Data Governance Framework"
-            desc="Ownership model, stewardship, quality controls, and governance operating model."
-            href="/standards"
-          />
-          <Card
-            title="Enterprise Data Architecture Blueprint"
-            desc="Reference architecture for scalable data platforms and analytics enablement."
-            href="/architecture"
-          />
-          <Card
-            title="Interoperability & Metadata Standards"
-            desc="Common definitions, metadata strategy, and exchange standards for integration."
-            href="/standards"
-          />
-          <Card
-            title="Analytics Maturity Model"
-            desc="Capability assessment model to guide roadmap planning and adoption."
-            href="/standards"
-          />
-        </div>
+      <Section variant="muted" title="Strengths and Focus Areas" subtitle="High-level highlights consolidated from official pages.">
+        <div className="grid gap-4 lg:grid-cols-12">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-6">
+            <h3 className="text-base font-semibold text-slate-900">Our Strengths</h3>
+            <ul className="mt-4 space-y-2">
+              {CORE_STRENGTHS.map((item) => (
+                <li key={item} className="flex gap-2 text-sm text-slate-700">
+                  <span className="mt-2 h-1.5 w-1.5 rounded-full bg-blue-600" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-        <div className="mt-8">
-          <Link
-            href="/standards"
-            className="inline-flex items-center rounded-md bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-800"
-          >
-            Explore Standards Library →
-          </Link>
-        </div>
-      </Section>
-
-      {/* SERVICES */}
-      <Section
-        title="Execution Capabilities"
-        subtitle="End-to-end delivery support aligned to standards, architecture, and measurable outcomes."
-      >
-        <div className="grid gap-4 md:grid-cols-4">
-          <Card title="Data Engineering" desc="Integration, pipelines, lakehouse foundations, and quality automation." href="/offerings" />
-          <Card title="BI & Dashboards" desc="Decision dashboards, KPIs, MIS, and enterprise reporting enablement." href="/offerings" />
-          <Card title="Predictive Analytics" desc="Forecasting, risk analytics, anomaly detection, and prescriptive insights." href="/offerings" />
-          <Card title="Enterprise Data Platforms" desc="Department-wide platforms with governance and secure access models." href="/offerings" />
-        </div>
-      </Section>
-
-      {/* ENGAGEMENT */}
-      <Section
-        variant="muted"
-        title="How Departments Engage"
-        subtitle="A standard lifecycle that ensures alignment, compliance, delivery quality, and reporting."
-      >
-        <div className="grid gap-4 md:grid-cols-3">
-          <Card title="1. Submit Requirement" desc="Departments share objectives, data context, and expected outcomes through official communication." />
-          <Card title="2. Standards Alignment & Architecture" desc="CEDA performs assessment and defines reference architecture aligned to national frameworks." />
-          <Card title="3. Implementation & Reporting" desc="Execution with milestones, SLA governance (as applicable), and structured reporting to NICSI." />
-        </div>
-
-        <div className="mt-8">
-          <Link href="/engagement" className="text-sm font-semibold text-slate-900 hover:underline">
-            View Engagement Model →
-          </Link>
-        </div>
-      </Section>
-
-      {/* IMPACT */}
-      <Section variant="dark" title="Impact & Accountability" subtitle="Reporting-oriented transparency for public portal visibility.">
-        <div className="grid gap-4 md:grid-cols-4">
-          <Stat label="Ministries / Departments Supported" value="—" />
-          <Stat label="Analytics Projects Delivered" value="—" />
-          <Stat label="Frameworks Published" value="—" />
-          <Stat label="Training Programs Conducted" value="—" />
-        </div>
-        <p className="mt-4 text-xs text-slate-300">
-          Replace “—” with approved numbers once validated. Keep public portal data accurate and up to date.
-        </p>
-      </Section>
-
-      {/* FINAL CTA */}
-      <Section variant="dark">
-        <div className="rounded-2xl border border-slate-800 bg-slate-900 p-8 md:p-10">
-          <div className="grid gap-6 md:grid-cols-12 md:items-center">
-            <div className="md:col-span-8">
-              <h2 className="text-2xl font-semibold tracking-tight text-white md:text-3xl">
-                Ready to enable data-driven governance?
-              </h2>
-              <p className="mt-3 text-slate-200">
-                Engage with CEDA for standards alignment, reference architecture, and execution support under NICSI.
-              </p>
-            </div>
-            <div className="md:col-span-4 md:text-right">
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center rounded-md bg-white px-6 py-3 text-sm font-semibold text-slate-950 hover:bg-slate-100"
-              >
-                Request Support →
-              </Link>
-              <div className="mt-3 text-xs text-slate-300">Official contact: {SITE.contactSafe}</div>
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-6">
+            <h3 className="text-base font-semibold text-slate-900">Focus Areas</h3>
+            <div className="mt-4 grid gap-2 sm:grid-cols-2">
+              {FOCUS_AREAS.map((item) => (
+                <div key={item} className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700">
+                  {item}
+                </div>
+              ))}
             </div>
           </div>
+        </div>
+      </Section>
+
+      <Section title="Delivery Snapshot" subtitle="Approach and service model summary for quick reference.">
+        <div className="grid gap-4 lg:grid-cols-12">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-8">
+            <h3 className="text-base font-semibold text-slate-900">Approach Lifecycle (6 Stages)</h3>
+            <div className="mt-4 grid gap-2 sm:grid-cols-2 md:grid-cols-3">
+              {APPROACH_STAGES.map((stage, idx) => (
+                <div key={stage} className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700">
+                  <span className="mr-2 inline-flex h-5 w-5 items-center justify-center rounded-full bg-slate-900 text-[11px] font-bold text-white">
+                    {idx + 1}
+                  </span>
+                  {stage}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-4">
+            <h3 className="text-base font-semibold text-slate-900">Service Model Highlights</h3>
+            <ul className="mt-4 space-y-2">
+              {SERVICE_MODEL_HIGHLIGHTS.map((item) => (
+                <li key={item} className="flex gap-2 text-sm text-slate-700">
+                  <span className="mt-2 h-1.5 w-1.5 rounded-full bg-emerald-600" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </Section>
+
+      <Section
+        variant="muted"
+        title="Additional Sections (Content in Progress)"
+        subtitle="These sections remain available and will continue to show placeholder style until approved content is published."
+      >
+        <div className="grid gap-4 md:grid-cols-3">
+          <Card title="Standards" desc="Standards repository page (content in progress)." href="/standards" />
+          <Card title="Architecture" desc="Architecture page (content in progress)." href="/architecture" />
+          <Card title="Engagement Model" desc="Engagement details page (content in progress)." href="/engagement" />
+          <Card title="Case Studies" desc="Case studies and outcomes page (content in progress)." href="/case-studies" />
+          <Card title="Capacity Building" desc="Capacity-building page (content in progress)." href="/capacity-building" />
+          <Card title="Knowledge Hub" desc="Knowledge resources page (content in progress)." href="/knowledge-hub" />
         </div>
       </Section>
     </main>

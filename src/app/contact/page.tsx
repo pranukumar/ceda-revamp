@@ -1,33 +1,46 @@
 import type { Metadata } from "next";
+import PageTitle from "@/components/ui/PageTitle";
 import { SITE } from "@/content/site";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Contact",
-  description: `${SITE.title} — Contact`,
-};
+  description: "Official contact channel for CEDA under NICSI.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
-    <main className="mx-auto max-w-5xl px-6 py-12">
-      <h1 className="text-3xl font-bold text-slate-900">Contact</h1>
-      <p className="mt-4 text-slate-700">
-        For official communication, write to:
-      </p>
+    <>
+      <PageTitle
+        title="Contact"
+        subtitle="Official communication channel for CEDA under NICSI."
+        badge="Support and Queries"
+      />
 
-      <div className="mt-4 rounded-2xl border bg-white p-6 shadow-sm">
-        <div className="text-sm font-semibold text-slate-900">Official Email</div>
-        <div className="mt-2 text-slate-700">
-          <span className="font-semibold">{SITE.contactSafe}</span>
-        </div>
+      <main className="mx-auto max-w-7xl px-6 py-10">
+        <div className="grid gap-4 md:grid-cols-12">
+          <div className="md:col-span-7">
+            <div className="mesh-panel rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <div className="text-sm font-semibold text-slate-900">For official communication</div>
+              <div className="mt-3 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-700">
+                <div className="font-semibold text-slate-900">Official Email</div>
+                <div className="mt-1 font-semibold">{SITE.contactSafe}</div>
+              </div>
+            </div>
+          </div>
 
-        <div className="mt-6 rounded-xl border bg-slate-50 p-4 text-sm text-slate-700">
-          <div className="font-semibold text-slate-900">Note</div>
-          <p className="mt-2">
-            This is the public portal for CEDA under NICSI. Secure department onboarding and collaboration modules
-            can be enabled in the next phase as per governance approval.
-          </p>
+          <div className="md:col-span-5">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <div className="text-sm font-semibold text-slate-900">Note</div>
+              <p className="mt-2 text-sm text-slate-700">
+                This is the public portal for CEDA under NICSI. Secure department onboarding and collaboration modules
+                can be enabled in the next phase as per governance approval.
+              </p>
+            </div>
+          </div>
         </div>
-      </div>
-    </main>
+      </main>
+    </>
   );
 }

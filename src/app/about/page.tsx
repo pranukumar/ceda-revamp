@@ -1,32 +1,59 @@
 import type { Metadata } from "next";
 import PageTitle from "@/components/ui/PageTitle";
-import { SITE } from "@/content/site";
+import { ABOUT } from "@/content/about";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: `${SITE.title} — Contact`,
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "About Us",
+  description: "About CEDA under NICSI and the need for analytics-focused institutional support in government.",
+  path: "/about",
+});
 
-export default function ContactPage() {
+export default function AboutPage() {
   return (
     <>
-      <PageTitle title="Contact" subtitle="Official communication for CEDA under NICSI." />
+      <PageTitle
+        title={ABOUT.title}
+        subtitle="A NICSI initiative to strengthen analytics adoption, standards, and capacity across government departments."
+      />
 
-      <main className="mx-auto max-w-5xl px-6 py-10">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <div className="text-sm font-semibold text-slate-900">Official Email</div>
-          <div className="mt-2 text-slate-700">
-            <span className="font-semibold">{SITE.contactSafe}</span>
+      <main className="mx-auto max-w-6xl px-6 py-10">
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h2 className="text-lg font-semibold text-slate-900">Background</h2>
+          <p className="mt-3 text-sm leading-relaxed text-slate-700">{ABOUT.intro}</p>
+        </section>
+
+        <section className="mt-6 grid gap-4 md:grid-cols-2">
+          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+            <h2 className="text-lg font-semibold text-slate-900">{ABOUT.needHeading}</h2>
+            <p className="mt-3 text-sm leading-relaxed text-slate-700">{ABOUT.needText}</p>
           </div>
 
-          <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
-            <div className="font-semibold text-slate-900">Note</div>
-            <p className="mt-2">
-              This is the public portal for CEDA under NICSI. Secure department onboarding and collaboration modules
-              can be enabled in the next phase as per governance approval.
-            </p>
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h2 className="text-lg font-semibold text-slate-900">{ABOUT.challengesHeading}</h2>
+            <div className="mt-4 space-y-3">
+              {ABOUT.challenges.map((item) => (
+                <div key={item.title} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                  <h3 className="text-sm font-semibold text-slate-900">{item.title}</h3>
+                  <p className="mt-1 text-sm text-slate-700">{item.desc}</p>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
+        </section>
+
+        <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h2 className="text-lg font-semibold text-slate-900">{ABOUT.initiativeHeading}</h2>
+          <p className="mt-3 text-sm leading-relaxed text-slate-700">{ABOUT.initiativeText}</p>
+          <ul className="mt-4 space-y-2 text-sm text-slate-700">
+            {ABOUT.focusAreas.map((focus) => (
+              <li key={focus} className="flex gap-3">
+                <span className="mt-2 h-2 w-2 rounded-full bg-slate-400" />
+                <span>{focus}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
       </main>
     </>
   );

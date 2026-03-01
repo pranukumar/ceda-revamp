@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import PlaceholderPage from "@/components/ui/PlaceholderPage";
-import { SITE } from "@/content/site";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Knowledge Hub",
-  description: `${SITE.title} — Playbooks, templates, and whitepapers`,
-};
+  description: "Knowledge hub for playbooks, templates, guidance notes, and whitepapers.",
+  path: "/knowledge-hub",
+});
 
 export default function Page() {
   return <PlaceholderPage title="Knowledge Hub" />;

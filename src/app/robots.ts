@@ -1,9 +1,9 @@
-export default function robots() {
-  // NOTE: Deploy ke baad apna actual domain set kar dena
-  const base = "https://ceda.gov.in";
+import type { MetadataRoute } from "next";
+import { absoluteUrl } from "@/lib/site-url";
 
+export default function robots(): MetadataRoute.Robots {
   return {
     rules: [{ userAgent: "*", allow: "/" }],
-    sitemap: `${base}/sitemap.xml`,
+    sitemap: absoluteUrl("/sitemap.xml"),
   };
 }
