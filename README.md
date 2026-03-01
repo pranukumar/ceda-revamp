@@ -44,3 +44,9 @@ npm run test:smoke
 - Primary navigation routes are defined in `src/content/site.ts`.
 - `src/app/sitemap.ts` includes nav routes and legal pages (`/privacy`, `/terms`, `/accessibility`).
 - `src/app/robots.ts` points crawlers to `/sitemap.xml`.
+
+## Compliance and Security Notes
+
+- App-layer security headers are configured in `next.config.ts`.
+- Security disclosure file is published at `/.well-known/security.txt`.
+- Compliance implementation tracker: `docs/compliance/GIGW_SECURITY_CHECKLIST.md`.
