@@ -1,26 +1,57 @@
 @import "tailwindcss";
 
+/* =========================
+   Theme Tokens (neutral now)
+   ========================= */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Base surfaces */
+  --bg: 255 255 255;
+  --fg: 15 23 42;          /* slate-900 */
+  --muted: 100 116 139;    /* slate-500 */
+  --border: 226 232 240;   /* slate-200 */
+
+  /* Elevated / muted surfaces */
+  --bg-muted: 248 250 252; /* slate-50 */
+  --bg-dark: 2 6 23;       /* slate-950 */
+  --card: 255 255 255;
+
+  /* Accent placeholders (keep neutral; finalize later) */
+  --accent: 15 23 42;      /* slate-900 */
+  --accent-contrast: 255 255 255;
+
+  /* Radius */
+  --radius: 16px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: rgb(var(--bg));
+  color: rgb(var(--fg));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Better focus outline */
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 2px;
+}
+
+/* Utility-like token classes (optional but helpful) */
+.surface-muted {
+  background: rgb(var(--bg-muted));
+}
+
+.surface-dark {
+  background: rgb(var(--bg-dark));
+  color: rgb(var(--accent-contrast));
+}
+
+.border-token {
+  border-color: rgb(var(--border));
 }
